@@ -1,0 +1,14 @@
+[[sources]]
+id = "mariadb"
+dsn = "${DBHUB_MARIADB_DSN}"
+lazy = true
+
+[[tools]]
+name = "execute_sql"
+source = "mariadb"
+readonly = true
+max_rows = 500
+
+[[tools]]
+name = "search_objects"
+source = "mariadb"

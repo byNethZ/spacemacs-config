@@ -1,0 +1,60 @@
+{
+  "mcp": {
+    "github": {
+      "type": "remote",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "enabled": true,
+      "oauth": false,
+      "headers": {
+        "Authorization": "Bearer {env:GITHUB_PERSONAL_ACCESS_TOKEN}",
+        "X-MCP-Toolsets": "repos,issues,pull_requests"
+      }
+    },
+    "servers": {
+      "chrome-devtools": {
+        "type": "local",
+        "command": ["npx", "-y", "chrome-devtools-mcp@1.17.0", "--executablePath=/usr/bin/chromium", "--isolated", "--no-usage-statistics", "--no-performance-crux"]
+      },
+      "playwright": {
+        "type": "local",
+        "command": ["npx", "-y", "@playwright/mcp@0.0.88", "--executable-path=/usr/bin/chromium", "--isolated"]
+      },
+      "dbhub-postgres": {
+        "type": "local",
+        "command": ["npx", "-y", "@bytebase/dbhub@2.3.0", "--config", "{env:HOME}/.config/opencode/dbhub/postgres.toml"],
+        "disabled": true
+      },
+      "dbhub-mysql": {
+        "type": "local",
+        "command": ["npx", "-y", "@bytebase/dbhub@2.3.0", "--config", "{env:HOME}/.config/opencode/dbhub/mysql.toml"],
+        "disabled": true
+      },
+      "dbhub-mariadb": {
+        "type": "local",
+        "command": ["npx", "-y", "@bytebase/dbhub@2.3.0", "--config", "{env:HOME}/.config/opencode/dbhub/mariadb.toml"],
+        "disabled": true
+      },
+      "sequential-thinking": {
+        "type": "local",
+        "command": ["npx", "-y", "@modelcontextprotocol/server-sequential-thinking@2026.8.31"]
+      },
+      "memory": {
+        "type": "local",
+        "command": ["npx", "-y", "@modelcontextprotocol/server-memory@2026.8.31"],
+        "environment": { "MEMORY_FILE_PATH": "{env:HOME}/.local/share/mcp-memory/memory.jsonl" },
+        "disabled": true
+      },
+      "serena": {
+        "type": "local",
+        "command": ["uvx", "-p", "3.13", "--from", "serena-agent==2.1.0", "serena", "start-mcp-server", "--context", "ide", "--agent-interface", "tools", "--project-from-cwd", "--open-web-dashboard", "false", "--mode", "editing", "--mode", "interactive", "--mode", "no-memories"],
+        "timeout": { "startup": 120000 }
+      }
+    }
+  },
+  "permission": {
+    "serena_insert_*": "ask",
+    "serena_rename_*": "ask",
+    "serena_replace_*": "ask",
+    "serena_safe_delete_*": "ask"
+  }
+}

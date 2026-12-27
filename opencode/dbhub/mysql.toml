@@ -1,0 +1,14 @@
+[[sources]]
+id = "mysql"
+dsn = "${DBHUB_MYSQL_DSN}"
+lazy = true
+
+[[tools]]
+name = "execute_sql"
+source = "mysql"
+readonly = true
+max_rows = 500
+
+[[tools]]
+name = "search_objects"
+source = "mysql"

@@ -1,0 +1,6 @@
+# Have your secret manager export only the credentials you need.
+# GITHUB_PERSONAL_ACCESS_TOKEN
+# CONTEXT7_API_KEY (optional; configure its header locally if needed)
+# DBHUB_POSTGRES_DSN
+# DBHUB_MYSQL_DSN
+# DBHUB_MARIADB_DSN

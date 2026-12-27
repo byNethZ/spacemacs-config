@@ -6,6 +6,7 @@ Este repositorio centraliza mi configuracion de terminal y editores:
 - `setup_lazyvim.sh`: instala dependencias de LazyVim y enlaza `nvim/`.
 - `setup_spacemacs.sh`: instala Emacs + Spacemacs y enlaza `.spacemacs`.
 - `setup_doom_emacs.sh`: instala dependencias de Doom, clona Doom y enlaza `doom/`.
+- `setup_opencode.sh`: apply or check the pinned global OpenCode MCP and skills setup.
 
 La estrategia es simple:
 
@@ -121,6 +122,37 @@ Verificacion recomendada:
 doom doctor
 ```
 
+### 6) Set up OpenCode
+
+1. Install OpenCode, Gentle AI, Node 22, Python 3.13, `jq`, and `pipx`. Configure
+   Gentle AI before running this script. On Debian, install the browser and
+   GitHub CLI with `sudo apt install chromium gh`; install uv with
+   `pipx install uv==0.14.0`. Ensure OpenCode can find `npx` and `uvx` on its PATH.
+2. Create a private `~/.zshrc.local` (mode `0600`) using
+   `opencode/zshrc.local.example` as a guide. Load credentials from your secret
+   manager into the environment of the OpenCode server, not into tracked files
+   or command history. Run `gh auth login` separately if using the GitHub CLI
+   skills. The GitHub MCP uses `GITHUB_PERSONAL_ACCESS_TOKEN`, not the `gh` login.
+3. From the cloned repository, run `./setup_opencode.sh`, then
+   `./setup_opencode.sh --check`. The setup merges into the existing global JSON
+   and backs it up only when it changes. Missing skills are fetched at the
+   locked commit; existing skill directories and Gentle AI assets are left
+   in place. The three Addy Osmani planning/implementation skills are loaded
+   manually with `@skill-id` so they do not compete with ODD by default.
+4. Verify connection status under `/mcps` and skill discovery through OpenCode
+   from a Git project so Serena can activate it.
+   MCP connection alone does not prove that a browser can open a page.
+   Reapply after `gentle-ai sync` if necessary; do not copy the full OpenCode
+   config, browser profiles, or memory data between machines.
+
+Each DBHub engine is disabled until needed. Supply the corresponding
+`DBHUB_POSTGRES_DSN`, `DBHUB_MYSQL_DSN`, or `DBHUB_MARIADB_DSN` variable and enable
+only the matching server by changing its `disabled` setting to `false`. Use a
+least-privilege database role with only read access even though the template
+also restricts SQL to read-only. Keep `memory` disabled if Engram is your
+memory store. If enabled, its separate local graph is not synchronized by this
+repository.
+
 ## Nota importante: Spacemacs vs Doom
 
 No es recomendable usar Spacemacs y Doom Emacs a la vez en la misma instancia de Emacs sin separar perfiles, porque ambos pueden entrar en conflicto de configuracion.
@@ -138,7 +170,8 @@ Cuando cambies configuraciones:
 
 ```bash
 cd "$HOME/personal-projects/dotfiles"
-git add .
+git status --short
+git add -- <reviewed-files>
 git commit -m "actualiza configuracion"
 git push
 ```

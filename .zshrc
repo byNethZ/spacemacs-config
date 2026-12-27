@@ -149,8 +149,6 @@ fi
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 
-# opencode
-export PATH=/home/yanethz/.opencode/bin:$PATH
 export PATH=$HOME/.config/emacs/bin:$PATH
 
 # Created by `pipx` on 2026-03-31 17:05:19
@@ -199,7 +197,7 @@ conda-on() {
     conda activate base
 }
 
-. "$HOME/.config/laravel-cli/env.sh"
+# . "$HOME/.config/laravel-cli/env.sh"
 
 up-callahan-machine() {
     qemu-system-x86_64 \
@@ -225,3 +223,4 @@ set-callahan-machine() {
   -device virtserialport,chardev=spicechannel0,name=com.redhat.spice.0 \
   -chardev spicevmc,id=spicechannel0,name=vdagent
 }
+export PATH=/home/yanethz/.opencode/bin:$PATH
